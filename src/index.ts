@@ -7,13 +7,8 @@ function composeResponse(message: string, status: number) {
   return { message, status };
 }
 
-function isValidName(name: string): boolean {
-  return name.length <= 50;
-}
-
-function encodeName(name: string): string {
-  return Buffer.from(name).toString('base64');
-}
+import { isValidName } from './validators';
+import { encodeName } from './helpers';
 
 app.get("/", (request, response) => {
   const name = request.query.name || "AI World";
