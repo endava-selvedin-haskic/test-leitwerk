@@ -4,7 +4,7 @@ const app = express();
 const port = Number(process.env.PORT) || 3000;
 
 app.get("/", (_request, response) => {
-  response.json({ message: "Hello, world!" });
+  response.json({ message: "Hello AI World", status: 200 });
 });
 
 app.listen(port, () => {
