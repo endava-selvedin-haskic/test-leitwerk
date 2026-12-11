@@ -7,8 +7,18 @@ function composeResponse(message: string, status: number) {
   return { message, status };
 }
 
-app.get("/", (_request, response) => {
-  response.json(composeResponse("Hello AI World", 200));
+import { isValidName } from './validators';
+import { encodeName } from './helpers';
+
+app.get("/", (request, response) => {
+  const name = request.query.name || "AI World";
+
+  if (!isValidName(name)) {
+    return response.status(400).json({"error": "Name is too long. Maximum length is 50 characters."});
+  }
+
+  const message = `Hello ${encodeName(name)} to the AI World`;
+  response.json(composeResponse(message, 200));
 });
 
 app.listen(port, () => {
