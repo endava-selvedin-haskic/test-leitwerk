@@ -1,8 +1,16 @@
-import express from "express";
+// Import express and type definitions for requests and responses
+import express, { Request, Response } from "express";
 
+// Initialize Express server to serve static response at root endpoint
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
+/**
+ * Composes a response object
+ * @param message - The response message
+ * @param status - The response status code
+ * @returns An object containing the message and status
+ */
 function composeResponse(message: string, status: number) {
   return { message, status };
 }
@@ -10,7 +18,15 @@ function composeResponse(message: string, status: number) {
 import { isValidName } from './validators';
 import { encodeName } from './helpers';
 
-app.get("/", (request, response) => {
+/**
+ * Root endpoint that greets the world or a given name
+ * Validates and encodes the provided name query parameter
+ *
+ * @route GET /
+ * @param request - Express request object
+ * @param response - Express response object
+ */
+app.get("/", (request: Request, response: Response) => {
   const name = request.query.name || "AI World";
 
   if (!isValidName(name)) {
@@ -21,6 +37,9 @@ app.get("/", (request, response) => {
   response.json(composeResponse(message, 200));
 });
 
+/**
+ * Start listening on the specified port
+ */
 app.listen(port, () => {
   console.log(`Server listening on port ${port}`);
 });
