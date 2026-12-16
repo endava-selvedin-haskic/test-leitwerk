@@ -1,7 +1,7 @@
 // Import express and type definitions for requests and responses
 import express, { Request, Response } from "express";
 
-// Initialize Express server to serve static response at root endpoint
+const apiAuth = require('./middleware/auth');
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
@@ -26,6 +26,8 @@ import { encodeName } from './helpers';
  * @param request - Express request object
  * @param response - Express response object
  */
+app.use(apiAuth);
+
 app.get("/", (request: Request, response: Response) => {
   const name = request.query.name || "AI World";
 
