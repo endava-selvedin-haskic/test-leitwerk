@@ -2,7 +2,7 @@
 import express, { Request, Response } from "express";
 
 const apiAuth = require('./middleware/auth');
-const app = express();
+const app = express(); // Create an Express application to handle routing and middleware
 const port = Number(process.env.PORT) || 3000;
 
 /**
@@ -26,10 +26,10 @@ import { encodeName } from './helpers';
  * @param request - Express request object
  * @param response - Express response object
  */
-app.use(apiAuth);
+app.use(apiAuth); // Use authentication middleware
 
 app.get("/", (request: Request, response: Response) => {
-  const name = request.query.name || "AI World";
+  const name = request.query.name || "AI World"; // Get the name from query parameters or use default
 
   if (!isValidName(name)) {
     return response.status(400).json({"error": "Name is too long. Maximum length is 50 characters."});
